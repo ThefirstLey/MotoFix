@@ -1,0 +1,29 @@
+digraph G {
+ graph [rankdir=TB, splines=true, nodesep=0.45, ranksep=0.6, fontname="Arial", dpi=200, pad=0.2];
+ node [shape=plain, fontname="Arial", fontsize=11];
+ edge [fontname="Arial", fontsize=10, color="#374151", arrowhead=vee];
+Cliente [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1D4ED8"><tr><td bgcolor="#DBEAFE"><i>«CL-02»</i><br/><b>Cliente</b></td></tr><tr><td align="left" sides="t">+ nombre_completo<br align='left'/>+ telefono: único<br align='left'/></td></tr><tr><td align="left" sides="t">+ registrar()<br align='left'/>+ buscarPorTelefono()<br align='left'/></td></tr></table>>];
+Moto [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1D4ED8"><tr><td bgcolor="#DBEAFE"><i>«CL-03»</i><br/><b>Moto</b></td></tr><tr><td align="left" sides="t">+ numero_serie: único<br align='left'/>+ placa: única, opcional<br align='left'/>+ marca, modelo, anio<br align='left'/>+ color, cilindraje<br align='left'/></td></tr><tr><td align="left" sides="t">+ registrar()<br align='left'/></td></tr></table>>];
+Usuario [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1D4ED8"><tr><td bgcolor="#DBEAFE"><i>«CL-01»</i><br/><b>Usuario</b></td></tr><tr><td align="left" sides="t">+ nombre_usuario: único<br align='left'/>+ rol: Administrador | Mecánico<br align='left'/>+ estado: activo | inactivo<br align='left'/></td></tr><tr><td align="left" sides="t">+ iniciarSesion()<br align='left'/>+ validarRol(rol)<br align='left'/></td></tr></table>>];
+CitaServicio [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#6B7280"><tr><td bgcolor="#F3F4F6"><i>«CL-07»</i><br/><b>CitaServicio</b></td></tr><tr><td align="left" sides="t">+ fecha_programada<br align='left'/>+ tipo_servicio<br align='left'/>+ estado: Pendiente | Completada<br align='left'/></td></tr><tr><td align="left" sides="t">(pantallas en v1.1)<br align='left'/></td></tr></table>>];
+TicketReparacion [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1D4ED8"><tr><td bgcolor="#DBEAFE"><i>«CL-05»</i><br/><b>TicketReparacion</b></td></tr><tr><td align="left" sides="t">+ folio: MF-0000 (id)<br align='left'/>+ estado: EstadoTicket<br align='left'/>+ kilometraje, nivel_combustible<br align='left'/>+ descripcion_falla, observaciones<br align='left'/>+ trabajos_efectuados<br align='left'/>+ costo_mano_obra<br align='left'/></td></tr><tr><td align="left" sides="t">+ generar(fotos)<br align='left'/>+ cambiarEstado(nuevo)<br align='left'/>+ guardarRefacciones()<br align='left'/>+ calcularTotal()<br align='left'/>+ entregar()<br align='left'/></td></tr></table>>];
+TicketRefaccion [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1D4ED8"><tr><td bgcolor="#DBEAFE"><i>«CL-06»</i><br/><b>TicketRefaccion</b></td></tr><tr><td align="left" sides="t">+ cantidad &gt; 0<br align='left'/>+ precio_unitario<br align='left'/></td></tr><tr><td align="left" sides="t">+ subtotal()<br align='left'/></td></tr></table>>];
+Refaccion [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1D4ED8"><tr><td bgcolor="#DBEAFE"><i>«CL-04»</i><br/><b>Refaccion</b></td></tr><tr><td align="left" sides="t">+ codigo: único<br align='left'/>+ costo, precio_venta<br align='left'/>+ cantidad_stock<br align='left'/>+ stock_minimo<br align='left'/></td></tr><tr><td align="left" sides="t">+ stockBajo(): bool<br align='left'/></td></tr></table>>];
+Cobro [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#1D4ED8"><tr><td bgcolor="#DBEAFE"><i>«CL-10»</i><br/><b>Cobro</b></td></tr><tr><td align="left" sides="t">+ monto_total<br align='left'/>+ metodo_pago<br align='left'/></td></tr><tr><td align="left" sides="t">+ procesarPago()<br align='left'/>+ calcularCambio(recibido)<br align='left'/>+ corteDelDia(fecha)<br align='left'/></td></tr></table>>];
+Venta [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#6B7280"><tr><td bgcolor="#F3F4F6"><i>«CL-08»</i><br/><b>Venta</b></td></tr><tr><td align="left" sides="t">+ fecha_hora<br align='left'/></td></tr><tr><td align="left" sides="t">(pantallas en v1.1)<br align='left'/></td></tr></table>>];
+DetalleVenta [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#6B7280"><tr><td bgcolor="#F3F4F6"><i>«CL-09»</i><br/><b>DetalleVenta</b></td></tr><tr><td align="left" sides="t">+ cantidad &gt; 0<br align='left'/>+ precio_unitario<br align='left'/></td></tr><tr><td align="left" sides="t">+ subtotal()<br align='left'/></td></tr></table>>];
+ Cliente -> Moto [taillabel="1", headlabel="0..*"];
+ Moto -> TicketReparacion [taillabel="1", headlabel="0..*"];
+ Moto -> CitaServicio [taillabel="1", headlabel="0..*"];
+ Usuario -> TicketReparacion [taillabel="1", headlabel="0..*", label="mecánico"];
+ Usuario -> Cobro [taillabel="1", headlabel="0..*", label="admin"];
+ Usuario -> Venta [taillabel="1", headlabel="0..*"];
+ TicketReparacion -> TicketRefaccion [arrowtail=diamond, dir=both, arrowhead=vee, taillabel="1", headlabel="0..*"];
+ TicketRefaccion -> Refaccion [taillabel="0..*", headlabel="1"];
+ TicketReparacion -> Cobro [taillabel="1", headlabel="0..1"];
+ Venta -> Cobro [taillabel="1", headlabel="0..1"];
+ Venta -> DetalleVenta [arrowtail=diamond, dir=both, arrowhead=vee, taillabel="1", headlabel="1..*"];
+ DetalleVenta -> Refaccion [taillabel="0..*", headlabel="1"];
+ {rank=same; Cliente; Moto; Usuario;}
+ {rank=same; TicketReparacion; CitaServicio; Venta;}
+}

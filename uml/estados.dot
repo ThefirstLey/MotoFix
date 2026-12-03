@@ -1,0 +1,15 @@
+digraph S {
+ graph [rankdir=LR, dpi=200, pad=0.2, nodesep=0.5];
+ node [shape=box, style="rounded,filled", fillcolor="#EEF4FF", color="#1D4ED8", fontname="Arial", fontsize=13, height=0.6];
+ edge [fontname="Arial", fontsize=11, color="#374151"];
+ ini [shape=circle, label="", width=0.22, fixedsize=true, style=filled, fillcolor="#111827"];
+ fin [shape=doublecircle, label="", width=0.18, fixedsize=true, style=filled, fillcolor="#111827"];
+ R [label="Recibida"]; E [label="En reparación"]; T [label="Terminada\n(«Lista para entregar»)"];
+ X [label="Entregada", fillcolor="#DCFCE7", color="#15803D"];
+ ini -> R [label="generar ticket\n(mecánico)"];
+ R -> E [label="empieza el trabajo"];
+ E -> T [label="trabajo listo"];
+ T -> E [label="reabrir"];
+ T -> X [label="cobrar y entregar\n(admin, con cobro)"];
+ X -> fin;
+}

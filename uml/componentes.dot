@@ -1,0 +1,25 @@
+digraph C {
+ graph [rankdir=TB, dpi=200, pad=0.2, nodesep=0.4, ranksep=0.55, fontname="Arial", compound=true];
+ node [shape=box, style="rounded,filled", fillcolor="#EEF4FF", color="#1D4ED8", penwidth=2, fontname="Arial", fontsize=12];
+ edge [fontname="Arial", fontsize=10, color="#374151", arrowhead=vee];
+ web [label=<<b>CMP-08 · Interfaz web</b><br/>Plantillas Django + Bootstrap 5 + JS>];
+ subgraph cluster_b { label=<<b>Backend MotoFix</b> · Django 5 + DRF (MVC, DEC-01)>; style="dashed,rounded"; color="#9CA3AF"; fontsize=12;
+  u [label=<<b>CMP-01 · Usuarios</b><br/>RF-01 a RF-04>];
+  r [label=<<b>CMP-04 · Reparaciones</b><br/>RF-16 a 21, 23 a 30>];
+  k [label=<<b>CMP-07 · Caja y cobros</b><br/>RF-29, 41, 44>];
+  a [label=<<i>«adaptador»</i><br/><b>CMP-09 · Adaptador</b><br/>rol → grupo>, fillcolor="#FFF8E7", color="#C2410C"];
+  m [label=<<b>CMP-03 · Motos</b><br/>RF-11, RF-12>];
+  i [label=<<b>CMP-06 · Refacciones e inventario</b><br/>RF-42, RF-43>];
+  ci [label=<<b>CMP-05 · Citas</b><br/>tabla lista, pantallas v1.1>, fillcolor="#F3F4F6", color="#6B7280"];
+  da [label=<<i>«reutilizado»</i><br/><b>CMP-10 · Django Auth + Admin</b>>, fillcolor="#F3F4F6", color="#6B7280"];
+  c [label=<<b>CMP-02 · Clientes</b><br/>RF-06, RF-10>];
+  me [label=<<i>«reutilizado»</i><br/><b>/media privado</b> (fotos)>, shape=folder, style=filled, fillcolor="#F3F4F6", color="#6B7280"];
+ }
+ db [label=<<i>«reutilizado»</i><br/><b>CMP-11 · PostgreSQL 16</b> · 10 tablas (schema_v20.sql)>, shape=cylinder, style=filled, fillcolor="#F3F4F6", color="#6B7280"];
+ web -> u [label="API-01"]; web -> r [label="API-02 a 04"]; web -> k [label="API-07"]; web -> i [label="API-06"];
+ u -> a [label="IAutenticación"]; a -> da;
+ r -> m [label="IMotos"]; m -> c [label="IClientes"]; m -> ci [style=dashed];
+ r -> i [label="IInventario"]; k -> r [label="IReparaciones"]; k -> i [label="IInventario"];
+ r -> me [label="fotos"];
+ c -> db [label="IPersistencia (ORM → SQL 5432)", ltail=cluster_b]; da -> db;
+}
